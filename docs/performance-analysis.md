@@ -1,0 +1,7 @@
+# Performance Analysis
+
+The Smart Trip Planner was tested using the Chrome DevTools Performance panel. The captured recording shows an Interaction to Next Paint (INP) of 84 ms and a Cumulative Layout Shift (CLS) of 0. These measurements suggest responsive interaction and stable layout during the recorded session. The screenshot does not show a numerical LCP value, so loading performance cannot be evaluated from this evidence alone.
+
+A potential rendering bottleneck is displaying large numbers of activity cards while recalculating daily totals and applying search filters. To reduce this work, the application uses custom list virtualization in DayColumn. When more than 30 activities match the filters, only a window of up to eight cards is rendered in that column, with spacer elements preserving the scrollable area. The useMemo hook caches daily totals and filtered activities until their dependencies change. React.memo and useCallback also help avoid unnecessary child rendering when component properties remain stable. ActivityDetailModal and ConflictModal are lazy-loaded to reduce the initial JavaScript bundle.
+
+The application includes a seed feature for generating 520 activities. The captured trace provides a useful responsiveness sample, but it does not independently confirm the dataset size or isolate individual component render times. A repeat recording with the seeded activity count visible would provide stronger evidence of large-list performance.
